@@ -18,7 +18,7 @@
 * [Quality Checklist](QualityChecklist)
 * [Story Ideas](StoryIdeas)
 * [Donations](Donations)
-* [Development Vision](https://github.com/endless-sky/endless-sky/wiki/Endless-Sky's-Vision)
+* [Development Vision](Endless-Sky's-Vision)
 * [Reviewing PRs](ReviewingPRs)
 
 **Creation**
@@ -35,6 +35,7 @@
 * [Creating system hazards](CreatingHazards)
 * [Creating minable asteroids](CreatingMinables)
 * [Creating planet sprites](PlanetSprites)
+* [Creating map label sprites](MapLabels)
 * [Creating spaceport news](CreatingNews)
 * [Creating governments](CreatingGovernments)
 * [Creating fleets](CreatingFleets)
