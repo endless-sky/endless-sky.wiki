@@ -604,7 +604,11 @@ Unless otherwise stated, other outfit attributes will stack additively between m
 
 * These are miscellaneous attributes capable of being added to outfits.
 
-  * `"ammo"`: if an outfit is not a weapon but is able to carry ammunition, that outfit should specify the ammo that it holds. This makes it so that if you sell the outfit carrying the ammunition, it will automatically sell any ammunition that would go over capacity instead of preventing the sale of the outfit. **(v. 0.9.5)**
+  * `ammo <name>`: if an outfit is not a weapon but is able to carry ammunition, that outfit should specify the ammo that it holds. This makes it so that if you sell the outfit carrying the ammunition, it will automatically sell any ammunition that would go over capacity instead of preventing the sale of the outfit. You will also be prompted to purchase this ammo when available upon entering the outfitter if you have room for more. **(v. 0.9.5)**
+  
+    * Prior to **v. 0.11.1**, an outfit could only have one `ammo` node.
+
+  * `linked <name>`: considers the other outfit of the given name to be linked to this outfit. If this outfit is sold, the linked outfits will also be sold if doing so is necessary to keep any attributes within a valid range. Unlike the `ammo` attribute described above, you will not be prompted to buy linked outfits that you have room for. **(v. 0.11.1)**
 
   * `drag`: please do not create outfits that reduce a ship's drag, because if the drag becomes zero or negative it can cause problems (use `drag reduction` instead).
 
@@ -691,7 +695,15 @@ An outfit that provides a weapon contains an extra set of attributes inside a `w
 
   * `"offset" <x#> <y#>`: an *x,y* coordinate pair that cause the submunition projectile's generated location to be shifted from the parent projectile's death location by the given number of units in the x and y directions. Axes orientation is the standard Cartesian, where `+x` is "rightward" and `+y` is "upward." **(v. 0.9.15)**
 
-  * `"spawn on" <type>...`: a list defining when the submunition can spawn. Accepted values are: `natural` for natural death of the source projectile, and `anti-missile` for destruction of the source projectile by an anti-missile system. Omitting this line means that the submunition is spawned only when the parent projectile dies naturally. **(v. 0.10.9)**
+  * `"spawn on" <type>...`: a list defining when the submunition can spawn. Omitting this line means that the submunition is spawned only when the parent projectile dies naturally. Accepted values are:
+
+    * `natural`: the projectile died because its lifetime ran out. This also applies to projectiles that split into submunitions early due to the `"split range"` attribute. **(v. 0.10.9)**
+
+    * `anti-missile`: the projectile was destroyed by an anti-missile system. **(v. 0.10.9)**
+
+    * `explosion`: the projectile was destroyed in an explosion, either due to its `"trigger radius"` being set off, it reached the end of its lifetime and has the `"fused"` attribute, or because it was a ship explosion. **(v. 0.11.1)**
+
+    * `collision`: the projectile was destroyed when it collided with an object. **(v. 0.11.1)**
 
 * `"exclude submunition damage"`: exclude the damage from the submunitions of this weapon's projectiles when dealing damage to a target. **(v. 0.11.1)**
 
