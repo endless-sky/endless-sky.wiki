@@ -192,7 +192,7 @@ Unless otherwise stated, other outfit attributes will stack additively between m
 
   * `"hull threshold"`: a hull value that gets added or subtracted from the result of either the default equation or the threshold percentage equation, whichever is used.
 
-* Some ships can repair themselves after being disabled. This process occurs some time after the ship was disabled and can have energy and fuel costs. This process is not affected by a ship being overheated.
+* Some ships can repair themselves after being disabled. This process occurs some time after the ship was disabled and can have energy and fuel costs. This process is not affected by a ship being overheated. **(v. 0.10.7)**
 
   * `"disabled recovery time"`: the number of frames after becoming disabled a ship must wait before it can recover on its own, if sufficient energy and fuel are available.
 
@@ -217,6 +217,12 @@ Unless otherwise stated, other outfit attributes will stack additively between m
   * `"disabled recovery leak"`: the leak damage applied when a disabled ship repairs itself.
 
   * `"disabled recovery burning"`: the burning damage applied when a disabled ship repairs itself.
+
+* Or a ship can self destruct after being disabled.
+
+  * `"self destruct time"`: a disabled ship will self destruct if it is not repaired after this many frames. Has no effect on ships owned by the player. **(v. 0.11.5)**
+
+  * `"random self destruct time"`: a random number of frames added to the `"self destruct time"` when a ship becomes disabled. **(v. 0.11.5)**
 
 * Most of the above shield and hull attributes also have "multiplier" attributes that will alter what value they have on a ship according to the equation `stat * (1 + multiplier)`, which means that the default value of 0 means no change, while a value of 1 would be a +100% increase in the stat. These attributes are capable of having negative values down to -1 (meaning -100%), where negative values result in reducing the value of the associated stat. **(v. 0.9.13)**
   
@@ -693,6 +699,12 @@ Unless otherwise stated, other outfit attributes will stack additively between m
   * `"optical size"`: if present, the effectiveness of optical tracking projectiles against this ship uses this value in place of the number of pixels in the ship's sprite. **(v. 0.11.3)**
 
   * `"self destruct"`: a value between 0 and 1, representing the probability that a ship will self-destruct when you try to plunder it or, after succeeding in boarding it without it self-destructing, try to capture it. That is, the probability of successfully boarding a ship with self-destruct is `(1 - "self destruct")`, and the probability of both boarding and capturing it is `(1 - "self destruct")^2`. **(v. 0.9.0)**
+
+    * As of **v. 0.11.5**, this attribute is ignored if it is present on the player's ships.
+
+  * `"board self destruct"`: a value between 0 and 1 that behaves like `"self destruct"`, but it is only checked when boarding a ship. Takes precedence over `"self destruct"` if both attributes are present. Ignored if present on the player's ship. **(v. 0.11.5)**
+
+  * `"capture self destruct"`: a value between 0 and 1 that behaves like `"self destruct"`, but it is only checked when attempting to capture a ship. Takes precedence over `"self destruct"` if both attributes are present. **(v. 0.11.5)**
 
   * `"landing speed"`: a value between 0 and 1, representing progress made per frame when landing or taking off. This value is added every frame when landing or taking off from a planet or wormhole until reaching 1, at which point you'll be landed on the planet if landing or be able to control your ship if taking off. If a ship lacks this attribute, then a default value of 0.02 (50 frames to land/take off) is used. **(v. 0.10.0)**
 
